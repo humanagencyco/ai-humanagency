@@ -15,6 +15,13 @@ pre { overflow-x: auto; background: var(--surface); border: 1px solid var(--bord
 table.files { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
 table.files th, table.files td { text-align: left; vertical-align: top; padding: 9px 8px; border-bottom: 1px solid var(--border); }
 table.files th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+@media (max-width: 640px) {
+  table.files thead { display: none; }
+  table.files, table.files tbody, table.files tr, table.files td { display: block; width: 100%; }
+  table.files tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  table.files td { border: 0; padding: 3px 0; }
+  table.files td::before { content: attr(data-label); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+}
 </style>
 </head>
 <body>
@@ -47,11 +54,11 @@ table.files th { font-size: 12px; text-transform: uppercase; letter-spacing: .04
   <table class="files">
     <thead><tr><th>File</th><th>What it is</th><th>Who reads it</th><th>Update it when</th></tr></thead>
     <tbody>
-      <tr><td><strong>CLAUDE.md</strong></td><td>Standing rules for a project: the stack, how to run and test, conventions, and what not to touch.</td><td>Claude Code, automatically, when you start work in that folder.</td><td>A rule gets repeated in chat, a command changes, or a decision is made.</td></tr>
-      <tr><td><strong>AGENTS.md</strong></td><td>The same idea as CLAUDE.md, in an open format that many coding tools read.</td><td>Other coding agents. Some teams keep both, with one pointing to the other.</td><td>The same moments as CLAUDE.md.</td></tr>
-      <tr><td><strong>README.md</strong></td><td>For people: what the project is, how to set it up, who to ask.</td><td>Humans first, and some tools.</td><td>The project changes shape or setup changes.</td></tr>
-      <tr><td><strong>Memory</strong></td><td>Short notes the assistant keeps between conversations: your preferences, corrections, and facts that aren't in the code.</td><td>The assistant, at the start of each session, usually via an index file.</td><td>It gets something wrong, or you correct it. Delete notes that are no longer true.</td></tr>
-      <tr><td><strong>Skill (SKILL.md)</strong></td><td>A named, repeatable procedure, such as "write a LinkedIn post" or "review a pull request", with a short description of when to use it.</td><td>The assistant, but only loads it when the task matches the description.</td><td>You explain the same process twice.</td></tr>
+      <tr><td data-label="File"><strong>CLAUDE.md</strong></td><td data-label="What it is">Standing rules for a project: the stack, how to run and test, conventions, and what not to touch.</td><td data-label="Who reads it">Claude Code, automatically, when you start work in that folder.</td><td data-label="Update it when">A rule gets repeated in chat, a command changes, or a decision is made.</td></tr>
+      <tr><td data-label="File"><strong>AGENTS.md</strong></td><td data-label="What it is">The same idea as CLAUDE.md, in an open format that many coding tools read.</td><td data-label="Who reads it">Other coding agents. Some teams keep both, with one pointing to the other.</td><td data-label="Update it when">The same moments as CLAUDE.md.</td></tr>
+      <tr><td data-label="File"><strong>README.md</strong></td><td data-label="What it is">For people: what the project is, how to set it up, who to ask.</td><td data-label="Who reads it">Humans first, and some tools.</td><td data-label="Update it when">The project changes shape or setup changes.</td></tr>
+      <tr><td data-label="File"><strong>Memory</strong></td><td data-label="What it is">Short notes the assistant keeps between conversations: your preferences, corrections, and facts that aren't in the code.</td><td data-label="Who reads it">The assistant, at the start of each session, usually via an index file.</td><td data-label="Update it when">It gets something wrong, or you correct it. Delete notes that are no longer true.</td></tr>
+      <tr><td data-label="File"><strong>Skill (SKILL.md)</strong></td><td data-label="What it is">A named, repeatable procedure, such as "write a LinkedIn post" or "review a pull request", with a short description of when to use it.</td><td data-label="Who reads it">The assistant, but only loads it when the task matches the description.</td><td data-label="Update it when">You explain the same process twice.</td></tr>
     </tbody>
   </table>
 
