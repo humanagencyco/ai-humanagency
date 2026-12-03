@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Files that teach AI: CLAUDE.md, memory, skills | Human Agency</title>
+<meta name="description" content="Plain-English guide to the files that steer AI tools: CLAUDE.md, AGENTS.md, memory, skills and README. What each does, what to update, plus RAG and evals explained simply.">
+<link rel="stylesheet" href="/path.css">
+<style id="mobile-fixes">
+/* Phones: let form controls shrink inside rows, stop media spilling over, and avoid iOS zoom on focus */
+input, textarea, select, button { min-width: 0; max-width: 100%; }
+img, video, iframe { max-width: 100%; }
+@media (max-width: 640px) { input, textarea, select { font-size: 16px !important; } }
+pre { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
+table.files { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+table.files th, table.files td { text-align: left; vertical-align: top; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+table.files th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">Human<span class="dot">.</span>Agency</a>
+    <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="/guide.html">Start here</a>
+      <a href="/for-you.html">For you</a>
+      <a href="/basics.html">Basics</a>
+      <a href="/compare.html">Tools</a>
+      <a href="/paths.html" aria-current="page" style="color:var(--text);font-weight:700">Go deeper</a>
+      <a href="/reading.html">Reading</a>
+      <a href="https://humanagency.co/#o4-contact" style="color:var(--accent);font-weight:700">Work with us</a>
+      <a href="/search.html" class="nav-search" aria-label="Search">🔍</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="/paths.html">Go deeper</a> · Working with AI</div>
+  <div class="tag">Working with AI · The files behind it</div>
+  <h1>The files that teach AI: CLAUDE.md, memory and skills</h1>
+  <p class="lede">Most AI tools read a few plain text files before they do anything. Those files are how you teach the tool your project, your preferences and your way of working, so you don't repeat yourself in every chat. This page explains what each one is, what to put in it, and what everyone should keep up to date.</p>
+
+  <div class="callout"><strong>The short version:</strong> the tool reads these files at the start, so the more useful and accurate they are, the less you have to explain. Keep them short, specific and current.</div>
+
+  <h2>The files at a glance</h2>
+  <table class="files">
+    <thead><tr><th>File</th><th>What it is</th><th>Who reads it</th><th>Update it when</th></tr></thead>
+    <tbody>
+      <tr><td><strong>CLAUDE.md</strong></td><td>Standing rules for a project: the stack, how to run and test, conventions, and what not to touch.</td><td>Claude Code, automatically, when you start work in that folder.</td><td>A rule gets repeated in chat, a command changes, or a decision is made.</td></tr>
+      <tr><td><strong>AGENTS.md</strong></td><td>The same idea as CLAUDE.md, in an open format that many coding tools read.</td><td>Other coding agents. Some teams keep both, with one pointing to the other.</td><td>The same moments as CLAUDE.md.</td></tr>
+      <tr><td><strong>README.md</strong></td><td>For people: what the project is, how to set it up, who to ask.</td><td>Humans first, and some tools.</td><td>The project changes shape or setup changes.</td></tr>
+      <tr><td><strong>Memory</strong></td><td>Short notes the assistant keeps between conversations: your preferences, corrections, and facts that aren't in the code.</td><td>The assistant, at the start of each session, usually via an index file.</td><td>It gets something wrong, or you correct it. Delete notes that are no longer true.</td></tr>
+      <tr><td><strong>Skill (SKILL.md)</strong></td><td>A named, repeatable procedure, such as "write a LinkedIn post" or "review a pull request", with a short description of when to use it.</td><td>The assistant, but only loads it when the task matches the description.</td><td>You explain the same process twice.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>CLAUDE.md, the project rulebook</h2>
+  <p>Think of it as the briefing you would give a new colleague on day one. It answers: what is this project, how do I run it, what must I never break?</p>
+  <pre>// CLAUDE.md (example)
+# Project: customer portal
+- Stack: Flask backend, Supabase database, React front end
+- Run locally: python app.py  (port 8080)
+- Tests: pytest. Run them before every commit.
+- Do not edit migrations that have already been applied.
+- Deploys: pushing to main deploys to production. Ask before pushing.</pre>
+  <p><strong>Keep it short.</strong> A few hundred lines at most. Long files get skimmed, and a rule buried on line 240 gets ignored. Put in facts the tool can't work out for itself: commands, quirks, decisions, and things it must not touch. Don't put secrets (API keys, passwords) in it. Those belong in environment variables.</p>
+
+  <h2>Memory, what the assistant remembers</h2>
+  <p>Memory holds things that are true about <em>you or the work</em>, but aren't written in the code. For example: "I prefer short answers", "this client wants British spelling", or "we decided not to use the old pricing table". Good memory notes are one fact per note, with a short description so the tool knows when to recall it.</p>
+  <p>Memory is an index plus small files. The index lists each note in one line, and the tool loads the index each session. Keep the notes accurate: a wrong memory is worse than none, because the tool will trust it.</p>
+  <p><strong>What not to save:</strong> anything the code, git history or the rulebook already says, and anything that only matters for today's task.</p>
+
+  <h2>Skills, repeatable procedures</h2>
+  <p>A skill is a recipe with a label. The label says when to use it, and the body says how. The tool only loads the full recipe when the task matches the label, which keeps long instructions out of the way until they are needed.</p>
+  <pre>--- SKILL.md (example)
+name: weekly-report
+description: Use when asked to write the weekly progress report for the team.
+---
+1. Pull the commits from the last 7 days.
+2. Group them into shipped, in progress, and blocked.
+3. Write three bullets per group, in plain English, no jargon.
+4. End with the one decision the team needs to make.</pre>
+  <p>If you find yourself explaining the same process to the tool for the third time, that process should become a skill.</p>
+
+  <h2>What everyone should update</h2>
+  <ol>
+    <li><strong>Your project's CLAUDE.md (or AGENTS.md):</strong> the stack, the commands to run and test, and the things never to touch. Check it when the setup changes.</li>
+    <li><strong>Your memory notes:</strong> your preferences and corrections. Delete any note that is now wrong. Review them once a month.</li>
+    <li><strong>One skill per repeated task:</strong> start with the task you have explained most often.</li>
+    <li><strong>README.md:</strong> the human version, so a new person can start without you.</li>
+    <li><strong>Remove secrets:</strong> check these files contain no keys or passwords before you commit them.</li>
+  </ol>
+
+  <h2>RAG, answers from your own documents</h2>
+  <p><strong>RAG</strong> stands for Retrieval-Augmented Generation. It lets an AI answer from your documents, not only from what it learned in training.</p>
+  <ol>
+    <li><strong>Split</strong> your documents into small pieces, such as one paragraph or section each.</li>
+    <li><strong>Index</strong> each piece, storing a numerical version of its meaning (an embedding) so it can be searched by meaning, not only by exact words.</li>
+    <li><strong>Retrieve</strong> the few pieces most relevant to the question.</li>
+    <li><strong>Generate</strong> the answer, giving the model those pieces and asking it to answer only from them, ideally with a reference to each.</li>
+  </ol>
+  <p><strong>Use RAG when</strong> the knowledge is private, changes often, or is too big to fit in one prompt: policies, manuals, contracts, your own notes. <strong>Don't use it</strong> to change how the model writes. That's a prompt job. Changing what it knows is different from changing how it behaves.</p>
+  <p><strong>Common failures:</strong> the wrong piece is retrieved, so the answer is confidently wrong; the document is out of date; or the model ignores the retrieved text and answers from memory. Each one can be tested with an eval.</p>
+
+  <h2>Evals, testing AI like software</h2>
+  <p>An <strong>eval</strong> is a repeatable test for an AI system. You write down a set of realistic questions, what a good answer must do, and a way to check it, then run the set after every change. It answers the question "did this change make things better or worse?"</p>
+  <p>The rule that makes evals work: one eval per failure mode, with a clear pass or fail. "Is it accurate?" is too vague to check. "Quotes a refund period that isn't in the policy document" is a test you can run.</p>
+  <p>Start small: 20 to 30 real questions in a spreadsheet, the expected outcome for each, and a pass or fail column. Run it before and after each change. Then read our step-by-step guides:</p>
+  <ul>
+    <li><a href="/what-is-an-eval.html">What is an eval?</a></li>
+    <li><a href="/write-your-first-eval.html">Write your first eval</a></li>
+    <li><a href="/eval-rubrics.html">Rubrics, judges and tools</a></li>
+  </ul>
+
+  <p class="note">Written by Human Agency. The behaviour of these files varies by tool and changes over time, so check your tool's own documentation for the current details. For terms, see the <a href="/jargon.html">Jargon Decoder</a>.</p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>Human Agency. No hype, no theory. Just understanding. © 2026 Human Agency</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var t = document.getElementById('nav-toggle'), n = document.getElementById('nav');
+  if (!t || !n) return;
+  t.addEventListener('click', function () {
+    var open = n.classList.toggle('open');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+</body>
+</html>
