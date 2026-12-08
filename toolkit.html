@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent toolkit: the tools we use, by job | Human Agency</title>
+  <meta name="description" content="The tools Human Agency uses to build AI products, grouped by the job they do. Only tools we run in production.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#f9f8f6; --surface:#ffffff; --border:#ebebeb; --text:#111111; --muted:#666666; --accent:#4f46e5; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); }
+    header { border-bottom: 1px solid var(--border); background: var(--surface); }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    .header-inner { height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 15px; font-weight: 800; letter-spacing: -0.4px; color: var(--text); text-decoration: none; }
+    .logo .dot { color: var(--accent); }
+    nav a { font-size: 14px; color: var(--muted); text-decoration: none; margin-left: 20px; }
+    nav a:hover { color: var(--text); }
+    main { padding: 48px 0 72px; }
+    h1 { font-size: 34px; letter-spacing: -0.6px; line-height: 1.2; margin-bottom: 12px; }
+    .lede { color: var(--muted); font-size: 17px; max-width: 680px; margin-bottom: 40px; }
+    h2 { font-size: 20px; margin: 40px 0 12px; }
+    .group { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; }
+    .group p.job { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .tool { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+    .tool:first-of-type { border-top: 0; }
+    .tool b { font-weight: 700; }
+    .tool span { color: var(--muted); font-size: 15px; }
+    .note { color: var(--muted); font-size: 14px; margin-top: 36px; border-top: 1px solid var(--border); padding-top: 16px; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 13px; }
+    @media (max-width: 600px) { .tool { grid-template-columns: 1fr; gap: 2px; } h1 { font-size: 28px; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a class="logo" href="/">Human Agency<span class="dot">.</span></a>
+    <nav>
+      <a href="/resources.html">Resources</a>
+      <a href="/paths.html">Paths</a>
+      <a href="/compare.html">Compare</a>
+      <a href="/guide.html">Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Agent toolkit</h1>
+  <p class="lede">The tools we use to build AI products, grouped by the job they do. Each one is in production in a Human Agency product. We'll add a tool only once we've used it for real work.</p>
+
+  <section class="group">
+    <h2 style="margin-top:0">Models</h2>
+    <p class="job">Reasoning, drafting and extraction.</p>
+    <div class="tool"><b>Claude API</b><span>The main model behind our agents and drafts. Used across our products.</span></div>
+    <div class="tool"><b>Groq</b><span>Fast, low-cost models for short jobs, such as turning school emails into structured events and writing brief narratives.</span></div>
+  </section>
+
+  <section class="group">
+    <h2 style="margin-top:0">Data and storage</h2>
+    <p class="job">Where the facts live, so an agent can look them up instead of guessing.</p>
+    <div class="tool"><b>Supabase</b><span>Postgres database and auth. Holds user profiles, school events, receipts and preferences.</span></div>
+  </section>
+
+  <section class="group">
+    <h2 style="margin-top:0">Search</h2>
+    <p class="job">Finding things a user asks for.</p>
+    <div class="tool"><b>Algolia</b><span>Fast search over indexed content. Used in parts of Miru.</span></div>
+  </section>
+
+  <section class="group">
+    <h2 style="margin-top:0">Messaging</h2>
+    <p class="job">Where people talk to the agent.</p>
+    <div class="tool"><b>Twilio (WhatsApp)</b><span>The WhatsApp channel for Miru: questions, reminders and the morning brief.</span></div>
+  </section>
+
+  <section class="group">
+    <h2 style="margin-top:0">Hosting and deployment</h2>
+    <p class="job">Running the product and shipping changes.</p>
+    <div class="tool"><b>Railway</b><span>Hosts Miru and this site's backend. Deploys automatically from GitHub.</span></div>
+  </section>
+
+  <p class="note">Looking for a wider list of agent tools? <a href="https://www.agentmax.space/" target="_blank" rel="noopener">agentmax.space</a> is a curated directory by job. This page only lists what we run ourselves.</p>
+</main>
+
+<footer>
+  <div class="wrap">Human Agency. People hold the judgement. AI is the assist.</div>
+</footer>
+</body>
+</html>
